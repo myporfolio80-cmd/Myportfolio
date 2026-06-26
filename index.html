@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilal — Web Developer, SEO Expert & Digital Marketer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { inter: ['Inter', 'sans-serif'] } } } }
+    </script>
+    <style>
+        *{font-family:'Inter',sans-serif}
+        body{background:#fff;color:#000;overflow-x:hidden}
+        ::-webkit-scrollbar{width:5px}
+        ::-webkit-scrollbar-track{background:#fff}
+        ::-webkit-scrollbar-thumb{background:#000;border-radius:10px}
+
+        .glass{background:rgba(0,0,0,.02);backdrop-filter:blur(16px);border:1px solid rgba(0,0,0,.06)}
+        .glass-strong{background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+
+        .gt{background:linear-gradient(135deg,#000 0%,#333 50%,#000 100%);background-size:200% 200%;animation:gs 4s ease infinite;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        @keyframes gs{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+        .bs{background:#000;color:#fff;transition:all .3s;position:relative;overflow:hidden}
+        .bs::before{content:'';position:absolute;inset:0;background:#222;opacity:0;transition:opacity .3s}
+        .bs:hover::before{opacity:1}
+        .bs:hover{box-shadow:0 12px 40px rgba(0,0,0,.2);transform:translateY(-1px)}
+        .bs span{position:relative;z-index:1}
+
+        .bo{border:2px solid #000;color:#000;transition:all .3s;background:transparent}
+        .bo:hover{background:#000;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.15);transform:translateY(-1px)}
+
+        @keyframes fiu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fil{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+        @keyframes fir{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+        @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        @keyframes ss{to{transform:rotate(360deg)}}
+        @keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+        .au{animation:fiu .8s ease forwards}.al{animation:fil .8s ease forwards}.ar{animation:fir .8s ease forwards}
+        .af{animation:fl 3s ease-in-out infinite}.as{animation:ss 25s linear infinite}
+        .d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}.d6{animation-delay:.6s}.d8{animation-delay:.8s}
+
+        .rv{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+        .rv.on{opacity:1;transform:translateY(0)}
+        .rl{opacity:0;transform:translateX(-40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+        .rl.on{opacity:1;transform:translateX(0)}
+        .rr{opacity:0;transform:translateX(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+        .rr.on{opacity:1;transform:translateX(0)}
+
+        .cd{transition:all .4s cubic-bezier(.4,0,.2,1)}
+        .cd:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,.08)}
+
+        .sf{transition:width 1.5s cubic-bezier(.4,0,.2,1);width:0}
+        .sf.on{width:var(--w)}
+
+        .pi{transition:transform .7s cubic-bezier(.4,0,.2,1)}
+        .pc:hover .pi{transform:scale(1.08)}
+        .po{transition:opacity .4s}.pc:hover .po{opacity:1}
+
+        .nl{position:relative}
+        .nl::after{content:'';position:absolute;bottom:-4px;left:50%;width:0;height:2px;background:#000;transition:all .3s;transform:translateX(-50%)}
+        .nl:hover::after,.nl.act::after{width:100%}
+
+        .tst{position:fixed;bottom:30px;right:30px;z-index:9999;transform:translateY(100px);opacity:0;transition:all .4s}
+        .tst.show{transform:translateY(0);opacity:1}
+
+        .tll{position:absolute;left:20px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#000,#ccc,transparent)}
+        .tld{width:12px;height:12px;border-radius:50%;background:#000;box-shadow:0 0 0 3px #fff,0 0 0 5px #000;position:absolute;left:14px;top:6px}
+
+        .mm{transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+        .mm.open{transform:translateX(0)}
+
+        #ptc{position:absolute;inset:0;z-index:0}
+        input:focus,textarea:focus{border-color:#000!important;box-shadow:0 0 0 3px rgba(0,0,0,.06);outline:none}
+
+        .sg>*{opacity:0;transform:translateY(20px)}
+        .sg.on>*:nth-child(1){animation:fiu .6s .1s ease forwards}
+        .sg.on>*:nth-child(2){animation:fiu .6s .2s ease forwards}
+        .sg.on>*:nth-child(3){animation:fiu .6s .3s ease forwards}
+        .sg.on>*:nth-child(4){animation:fiu .6s .4s ease forwards}
+        .sg.on>*:nth-child(5){animation:fiu .6s .5s ease forwards}
+        .sg.on>*:nth-child(6){animation:fiu .6s .6s ease forwards}
+        .sg.on>*:nth-child(7){animation:fiu .6s .7s ease forwards}
+        .sg.on>*:nth-child(8){animation:fiu .6s .8s ease forwards}
+        .sg.on>*:nth-child(9){animation:fiu .6s .9s ease forwards}
+        .sg.on>*:nth-child(10){animation:fiu .6s 1s ease forwards}
+
+        .cv{font-variant-numeric:tabular-nums}
+        .ib{transition:all .3s}.ib:hover{background:#000!important}.ib:hover svg{color:#fff!important}
+        .tg{padding:4px 10px;border-radius:6px;font-size:10px;font-weight:600;background:#f5f5f5;color:#000;border:1px solid #e5e5e5}
+        .av{width:40px;height:40px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+        section:not(#hero){border-top:1px solid #f0f0f0}
+        .mql{overflow:hidden;white-space:nowrap}.mqi{display:inline-block;animation:mq 25s linear infinite}
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 md:h-20">
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-lg bg-black flex items-center justify-center font-bold text-sm text-white group-hover:scale-110 transition-transform">B</div>
+                <span class="text-lg font-bold tracking-tight">Hfiz-Bilal<span class="text-neutral-300">.</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-1">
+                <a href="#hero" class="nl act px-4 py-2 text-sm font-medium text-black">Home</a>
+                <a href="#about" class="nl px-4 py-2 text-sm font-medium text-neutral-400 hover:text-black transition-colors">About</a>
+                <a href="#services" class="nl px-4 py-2 text-sm font-medium text-neutral-400 hover:text-black transition-colors">Services</a>
+                <a href="#skills" class="nl px-4 py-2 text-sm font-medium text-neutral-400 hover:text-black transition-colors">Skills</a>
+                <a href="#portfolio" class="nl px-4 py-2 text-sm font-medium text-neutral-400 hover:text-black transition-colors">Portfolio</a>
+                <a href="#experience" class="nl px-4 py-2 text-sm font-medium text-neutral-400 hover:text-black transition-colors">Experience</a>
+                <a href="#testimonials" class="nl px-4 py-2 text-sm font-medium text-neutral-400 hover:text-black transition-colors">Reviews</a>
+                <a href="#contact" class="nl px-4 py-2 text-sm font-medium text-neutral-400 hover:text-black transition-colors">Contact</a>
+            </div>
+            <a href="https://wa.link/57k99o" class="hidden md:inline-flex bs px-5 py-2.5 rounded-full text-sm font-semibold"><span>Let's Talk</span></a>
+            <button id="menuBtn" class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-lg border border-neutral-200 bg-white" aria-label="Menu">
+                <span class="w-5 h-0.5 bg-black transition-all" id="b1"></span>
+                <span class="w-5 h-0.5 bg-black transition-all" id="b2"></span>
+                <span class="w-3.5 h-0.5 bg-black transition-all ml-auto mr-[10px]" id="b3"></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="mm fixed inset-0 z-[60] bg-white flex flex-col">
+    <div class="flex items-center justify-between px-6 h-16 border-b border-neutral-100">
+        <a href="#hero" class="flex items-center gap-2"><div class="w-9 h-9 rounded-lg bg-black flex items-center justify-center font-bold text-sm text-white">B</div><span class="text-lg font-bold">Bilal<span class="text-neutral-300">.</span></span></a>
+        <button id="closeMenu" class="w-10 h-10 rounded-lg border border-neutral-200 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="flex flex-col items-center justify-center flex-1 gap-6">
+        <a href="#hero" class="ml text-2xl font-semibold text-neutral-800 hover:text-black">Home</a>
+        <a href="#about" class="ml text-2xl font-semibold text-neutral-800 hover:text-black">About</a>
+        <a href="#services" class="ml text-2xl font-semibold text-neutral-800 hover:text-black">Services</a>
+        <a href="#skills" class="ml text-2xl font-semibold text-neutral-800 hover:text-black">Skills</a>
+        <a href="#portfolio" class="ml text-2xl font-semibold text-neutral-800 hover:text-black">Portfolio</a>
+        <a href="#experience" class="ml text-2xl font-semibold text-neutral-800 hover:text-black">Experience</a>
+        <a href="#testimonials" class="ml text-2xl font-semibold text-neutral-800 hover:text-black">Reviews</a>
+        <a href="#contact" class="ml text-2xl font-semibold text-neutral-800 hover:text-black">Contact</a>
+        <a href="https://wa.link/57k99o" class="bs px-8 py-3 rounded-full text-base font-semibold mt-4"><span>Let's Talk</span></a>
+    </div>
+</div>
+
+<!-- HERO -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+    <canvas id="ptc"></canvas>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] md:w-[750px] md:h-[750px] rounded-full border border-black/[.04] as pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] md:w-[550px] md:h-[550px] rounded-full border border-black/[.06] as pointer-events-none" style="animation-direction:reverse;animation-duration:18s"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[200px] md:w-[350px] md:h-[350px] rounded-full border border-dashed border-black/[.03] as pointer-events-none" style="animation-duration:30s"></div>
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+        <div class="au opacity-0 inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-neutral-200 bg-white mb-8">
+            <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-black opacity-20"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-black"></span></span>
+            <span class="text-xs font-medium text-neutral-500 tracking-wide">Available for Freelance Work</span>
+        </div>
+        <h1 class="au opacity-0 d1 text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] font-black tracking-tight leading-[1.02] mb-6">Hi, I'm <span class="gt">Hafiz Bilal</span></h1>
+        <p class="au opacity-0 d2 text-base sm:text-lg md:text-xl text-neutral-400 font-light mb-6 max-w-3xl mx-auto">Web Developer <span class="text-neutral-200 mx-2">|</span> SEO Expert <span class="text-neutral-200 mx-2">|</span> Digital Marketer</p>
+        <p class="au opacity-0 d3 text-sm sm:text-base text-neutral-300 font-light mb-10 max-w-2xl mx-auto leading-relaxed">I help businesses grow online by creating high-performance websites, improving search engine rankings, and running profitable digital advertising campaigns.</p>
+        <div class="au opacity-0 d4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="https://wa.link/57k99o" class="bs px-8 py-4 rounded-full text-sm font-bold tracking-wide w-full sm:w-auto"><span class="flex items-center justify-center gap-2"><i data-lucide="send" class="w-4 h-4"></i> Hire Me</span></a>
+            <a href="https://wa.link/57k99os" class="bo px-8 py-4 rounded-full text-sm font-bold tracking-wide w-full sm:w-auto"><span class="flex items-center justify-center gap-2"><i data-lucide="briefcase" class="w-4 h-4"></i> Contact</span></a>
+        </div>
+        <div class="au opacity-0 d6 grid grid-cols-3 gap-8 mt-20 max-w-md mx-auto">
+            <div class="text-center"><div class="text-2xl sm:text-3xl font-black cv" data-target="50">0</div><div class="text-[11px] text-neutral-400 mt-1 uppercase tracking-wider font-medium">Projects</div></div>
+            <div class="text-center border-x border-neutral-100"><div class="text-2xl sm:text-3xl font-black cv" data-target="30">0</div><div class="text-[11px] text-neutral-400 mt-1 uppercase tracking-wider font-medium">Clients</div></div>
+            <div class="text-center"><div class="text-2xl sm:text-3xl font-black cv" data-target="3">0</div><div class="text-[11px] text-neutral-400 mt-1 uppercase tracking-wider font-medium">Years</div></div>
+        </div>
+        <div class="au opacity-0 d8 mt-16">
+            <a href="#about" class="inline-flex flex-col items-center gap-2 text-neutral-200 hover:text-neutral-500 transition-colors"><span class="text-[10px] tracking-[.2em] uppercase font-medium">Scroll</span><i data-lucide="chevrons-down" class="w-4 h-4 animate-bounce"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="py-5 border-y border-neutral-100 overflow-hidden">
+    <div class="mql"><div class="mqi">
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-neutral-100 mx-8">WEB DEVELOPMENT</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-black mx-8">•</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-neutral-100 mx-8">SEO</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-black mx-8">•</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-neutral-100 mx-8">DIGITAL MARKETING</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-black mx-8">•</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-neutral-100 mx-8">GOOGLE ADS</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-black mx-8">•</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-neutral-100 mx-8">WEB DEVELOPMENT</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-black mx-8">•</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-neutral-100 mx-8">SEO</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-black mx-8">•</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-neutral-100 mx-8">DIGITAL MARKETING</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-black mx-8">•</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-neutral-100 mx-8">GOOGLE ADS</span>
+        <span class="text-6xl md:text-8xl font-black tracking-tighter text-black mx-8">•</span>
+    </div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="relative py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="rl">
+                <div class="relative">
+                    <div class="rounded-2xl overflow-hidden border border-neutral-200"><img src="https://chatgpt.com/s/m_6a3e7a02e1048191a9d75b48a1c62e86" alt="Bilal" class="w-full h-[400px] md:h-[500px] object-cover"></div>
+                    <div class="absolute -bottom-6 -right-4 md:-right-8 bg-white rounded-xl p-4 shadow-2xl shadow-black/10 af border border-neutral-200"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-black flex items-center justify-center"><i data-lucide="code-2" class="w-6 h-6 text-white"></i></div><div><div class="text-sm font-bold">3+ Years</div><div class="text-[11px] text-neutral-400">Experience</div></div></div></div>
+                    <div class="absolute -top-4 -left-4 md:-left-8 bg-white rounded-xl p-4 shadow-2xl shadow-black/10 af border border-neutral-200" style="animation-delay:1.5s"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-black flex items-center justify-center"><i data-lucide="trending-up" class="w-6 h-6 text-white"></i></div><div><div class="text-sm font-bold">100%</div><div class="text-[11px] text-neutral-400">Satisfaction</div></div></div></div>
+                </div>
+            </div>
+            <div class="rr">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neutral-200 bg-neutral-50 text-xs font-semibold text-neutral-600 mb-6"><i data-lucide="user" class="w-3 h-3"></i> About Me</div>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight mb-6">Passionate About <span class="gt">Digital Growth</span></h2>
+                <p class="text-neutral-500 font-light leading-relaxed mb-6">I'm Bilal — a passionate Web Developer, SEO Expert, and Digital Marketer dedicated to helping businesses establish a powerful online presence. With a strong foundation in both technical development and strategic marketing, I bridge the gap between beautiful design and measurable results.</p>
+                <p class="text-neutral-500 font-light leading-relaxed mb-8">I focus on delivering fast, responsive, SEO-friendly websites that don't just look great — they generate real results. From crafting pixel-perfect interfaces to running high-ROI ad campaigns on Google and Meta platforms, I bring a holistic approach to digital success.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                    <div class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-black flex-shrink-0"></i><span class="text-sm text-neutral-500">Pakistan</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 text-black flex-shrink-0"></i><span class="text-sm text-neutral-500">hafizbilal7099@gmail.com</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="briefcase" class="w-4 h-4 text-black flex-shrink-0"></i><span class="text-sm text-neutral-500">Freelancer / Remote</span></div>
+                    <div class="flex items-center gap-3"><i data-lucide="graduation-cap" class="w-4 h-4 text-black flex-shrink-0"></i><span class="text-sm text-neutral-500">Self-Taught Professional</span></div>
+                </div>
+                <a href="" class="bs inline-flex px-8 py-3.5 rounded-full text-sm font-bold tracking-wide"><span class="flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Download CV</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="relative py-24 md:py-32 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 rv">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neutral-200 bg-white text-xs font-semibold text-neutral-600 mb-6"><i data-lucide="layers" class="w-3 h-3"></i> What I Do</div>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight mb-4">My <span class="gt">Services</span></h2>
+            <p class="text-neutral-400 font-light max-w-xl mx-auto">Comprehensive digital solutions to help your business thrive online.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sg">
+            <div class="bg-white rounded-2xl p-7 cd border border-neutral-100"><div class="ib w-14 h-14 rounded-xl bg-neutral-100 flex items-center justify-center mb-5"><i data-lucide="monitor" class="w-6 h-6 text-black"></i></div><h3 class="text-base font-bold mb-3">Website Development</h3><p class="text-sm text-neutral-400 leading-relaxed">Custom, fast, and responsive websites built with modern technologies.</p></div>
+            <div class="bg-white rounded-2xl p-7 cd border border-neutral-100"><div class="ib w-14 h-14 rounded-xl bg-neutral-100 flex items-center justify-center mb-5"><i data-lucide="smartphone" class="w-6 h-6 text-black"></i></div><h3 class="text-base font-bold mb-3">Responsive Website Design</h3><p class="text-sm text-neutral-400 leading-relaxed">Pixel-perfect designs that look stunning on every device and screen size.</p></div>
+            <div class="bg-white rounded-2xl p-7 cd border border-neutral-100"><div class="ib w-14 h-14 rounded-xl bg-neutral-100 flex items-center justify-center mb-5"><i data-lucide="layout" class="w-6 h-6 text-black"></i></div><h3 class="text-base font-bold mb-3">Landing Page Development</h3><p class="text-sm text-neutral-400 leading-relaxed">High-converting landing pages designed to capture leads and drive campaigns.</p></div>
+            <div class="bg-white rounded-2xl p-7 cd border border-neutral-100"><div class="ib w-14 h-14 rounded-xl bg-neutral-100 flex items-center justify-center mb-5"><i data-lucide="search" class="w-6 h-6 text-black"></i></div><h3 class="text-base font-bold mb-3">SEO Optimization</h3><p class="text-sm text-neutral-400 leading-relaxed">Data-driven SEO strategies to boost organic rankings and traffic.</p></div>
+            <div class="bg-white rounded-2xl p-7 cd border border-neutral-100"><div class="ib w-14 h-14 rounded-xl bg-neutral-100 flex items-center justify-center mb-5"><i data-lucide="settings" class="w-6 h-6 text-black"></i></div><h3 class="text-base font-bold mb-3">Technical SEO</h3><p class="text-sm text-neutral-400 leading-relaxed">Technical audits, schema markup, speed optimization, and crawlability fixes.</p></div>
+            <div class="bg-white rounded-2xl p-7 cd border border-neutral-100"><div class="ib w-14 h-14 rounded-xl bg-neutral-100 flex items-center justify-center mb-5"><i data-lucide="target" class="w-6 h-6 text-black"></i></div><h3 class="text-base font-bold mb-3">Google Ads Management</h3><p class="text-sm text-neutral-400 leading-relaxed">Strategic Google Ads campaigns that maximize ROI and drive qualified traffic.</p></div>
+            <div class="bg-white rounded-2xl p-7 cd border border-neutral-100"><div class="ib w-14 h-14 rounded-xl bg-neutral-100 flex items-center justify-center mb-5"><i data-lucide="megaphone" class="w-6 h-6 text-black"></i></div><h3 class="text-base font-bold mb-3">Meta (FB & IG) Ads</h3><p class="text-sm text-neutral-400 leading-relaxed">Targeted ad campaigns to reach your ideal audience and drive conversions.</p></div>
+            <div class="bg-white rounded-2xl p-7 cd border border-neutral-100"><div class="ib w-14 h-14 rounded-xl bg-neutral-100 flex items-center justify-center mb-5"><i data-lucide="bar-chart-3" class="w-6 h-6 text-black"></i></div><h3 class="text-base font-bold mb-3">Digital Marketing Strategy</h3><p class="text-sm text-neutral-400 leading-relaxed">End-to-end strategies tailored to your business goals and target market.</p></div>
+            <div class="bg-white rounded-2xl p-7 cd border border-neutral-100"><div class="ib w-14 h-14 rounded-xl bg-neutral-100 flex items-center justify-center mb-5"><i data-lucide="zap" class="w-6 h-6 text-black"></i></div><h3 class="text-base font-bold mb-3">Speed Optimization</h3><p class="text-sm text-neutral-400 leading-relaxed">Boost loading speed for better UX, lower bounce rates, and improved SEO.</p></div>
+            <div class="bg-white rounded-2xl p-7 cd border border-neutral-100 sm:col-span-2 lg:col-span-1"><div class="ib w-14 h-14 rounded-xl bg-neutral-100 flex items-center justify-center mb-5"><i data-lucide="wrench" class="w-6 h-6 text-black"></i></div><h3 class="text-base font-bold mb-3">Website Maintenance</h3><p class="text-sm text-neutral-400 leading-relaxed">Ongoing maintenance, security updates, backups, and performance monitoring.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="relative py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 rv">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neutral-200 bg-neutral-50 text-xs font-semibold text-neutral-600 mb-6"><i data-lucide="sparkles" class="w-3 h-3"></i> My Expertise</div>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight mb-4">Skills & <span class="gt">Technologies</span></h2>
+            <p class="text-neutral-400 font-light max-w-xl mx-auto">A diverse toolkit honed through years of hands-on experience.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12">
+            <div class="space-y-5 rl">
+                <h3 class="text-base font-bold mb-8 flex items-center gap-2"><i data-lucide="code" class="w-5 h-5"></i> Development</h3>
+                <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">HTML5</span><span class="text-sm font-bold">95%</span></div><div class="h-2 rounded-full bg-neutral-100 overflow-hidden"><div class="sf h-full rounded-full bg-black" style="--w:95%"></div></div></div>
+                <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">CSS3</span><span class="text-sm font-bold">90%</span></div><div class="h-2 rounded-full bg-neutral-100 overflow-hidden"><div class="sf h-full rounded-full bg-black" style="--w:90%"></div></div></div>
+                <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">JavaScript</span><span class="text-sm font-bold">85%</span></div><div class="h-2 rounded-full bg-neutral-100 overflow-hidden"><div class="sf h-full rounded-full bg-neutral-800" style="--w:85%"></div></div></div>
+                <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">React</span><span class="text-sm font-bold">80%</span></div><div class="h-2 rounded-full bg-neutral-100 overflow-hidden"><div class="sf h-full rounded-full bg-neutral-700" style="--w:80%"></div></div></div>
+                <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">Bootstrap</span><span class="text-sm font-bold">92%</span></div><div class="h-2 rounded-full bg-neutral-100 overflow-hidden"><div class="sf h-full rounded-full bg-black" style="--w:92%"></div></div></div>
+                <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">Tailwind CSS</span><span class="text-sm font-bold">88%</span></div><div class="h-2 rounded-full bg-neutral-100 overflow-hidden"><div class="sf h-full rounded-full bg-black" style="--w:88%"></div></div></div>
+                <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">WordPress</span><span class="text-sm font-bold">90%</span></div><div class="h-2 rounded-full bg-neutral-100 overflow-hidden"><div class="sf h-full rounded-full bg-black" style="--w:90%"></div></div></div>
+            </div>
+            <div class="space-y-5 rr">
+                <h3 class="text-base font-bold mb-8 flex items-center gap-2"><i data-lucide="trending-up" class="w-5 h-5"></i> Marketing & SEO</h3>
+                <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">SEO</span><span class="text-sm font-bold">93%</span></div><div class="h-2 rounded-full bg-neutral-100 overflow-hidden"><div class="sf h-full rounded-full bg-black" style="--w:93%"></div></div></div>
+                <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">Google Analytics</span><span class="text-sm font-bold">88%</span></div><div class="h-2 rounded-full bg-neutral-100 overflow-hidden"><div class="sf h-full rounded-full bg-black" style="--w:88%"></div></div></div>
+                <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">Google Search Console</span><span class="text-sm font-bold">85%</span></div><div class="h-2 rounded-full bg-neutral-100 overflow-hidden"><div class="sf h-full rounded-full bg-neutral-800" style="--w:85%"></div></div></div>
+                <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">Google Ads</span><span class="text-sm font-bold">90%</span></div><div class="h-2 rounded-full bg-neutral-100 overflow-hidden"><div class="sf h-full rounded-full bg-black" style="--w:90%"></div></div></div>
+                <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">Meta Ads</span><span class="text-sm font-bold">88%</span></div><div class="h-2 rounded-full bg-neutral-100 overflow-hidden"><div class="sf h-full rounded-full bg-black" style="--w:88%"></div></div></div>
+                <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">Digital Marketing</span><span class="text-sm font-bold">87%</span></div><div class="h-2 rounded-full bg-neutral-100 overflow-hidden"><div class="sf h-full rounded-full bg-neutral-800" style="--w:87%"></div></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="relative py-24 md:py-32 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 rv">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neutral-200 bg-white text-xs font-semibold text-neutral-600 mb-6"><i data-lucide="folder-open" class="w-3 h-3"></i> My Work</div>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight mb-4">Featured <span class="gt">Projects</span></h2>
+            <p class="text-neutral-400 font-light max-w-xl mx-auto">A selection of my recent work across development, SEO, and marketing.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sg">
+            <div class="pc bg-white rounded-2xl overflow-hidden cd border border-neutral-100"><div class="relative h-52 overflow-hidden"><img src="https://picsum.photos/seed/ecommerce-store-bilal/600/400.jpg" alt="E-Commerce" class="pi w-full h-full object-cover"><div class="po absolute inset-0 bg-black/70 flex items-end p-5 opacity-0"><a href="#" class="bs px-5 py-2 rounded-full text-xs font-bold"><span>Live Demo</span></a></div></div><div class="p-6"><h3 class="text-base font-bold mb-2">E-Commerce Store</h3><p class="text-sm text-neutral-400 mb-4 leading-relaxed">Full-featured online store with cart, checkout, and payment integration.</p><div class="flex flex-wrap gap-2"><span class="tg">React</span><span class="tg">Tailwind</span><span class="tg">Node.js</span></div></div></div>
+            <div class="pc bg-white rounded-2xl overflow-hidden cd border border-neutral-100"><div class="relative h-52 overflow-hidden"><img src="https://picsum.photos/seed/business-website-bilal/600/400.jpg" alt="Corporate" class="pi w-full h-full object-cover"><div class="po absolute inset-0 bg-black/70 flex items-end p-5 opacity-0"><a href="https://cricketboy5080-sudo.github.io/golden/" class="bs px-5 py-2 rounded-full text-xs font-bold"><span>Live Demo</span></a></div></div><div class="p-6"><h3 class="text-base font-bold mb-2">Rental-Car Portfolio</h3><p class="text-sm text-neutral-400 mb-4 leading-relaxed">Professional site with SEO achieving first-page Google rankings.</p><div class="flex flex-wrap gap-2"><span class="tg">HTML5</span><span class="tg">Bootstrap</span><span class="tg">SEO</span></div></div></div>
+            <div class="pc bg-white rounded-2xl overflow-hidden cd border border-neutral-100"><div class="relative h-52 overflow-hidden"><img src="https://picsum.photos/seed/landing-page-bilal/600/400.jpg" alt="SaaS" class="pi w-full h-full object-cover"><div class="po absolute inset-0 bg-black/70 flex items-end p-5 opacity-0"><a href="#" class="bs px-5 py-2 rounded-full text-xs font-bold"><span>Live Demo</span></a></div></div><div class="p-6"><h3 class="text-base font-bold mb-2">SaaS Landing Page</h3><p class="text-sm text-neutral-400 mb-4 leading-relaxed">High-converting landing page with 40%+ conversion improvement.</p><div class="flex flex-wrap gap-2"><span class="tg">Next.js</span><span class="tg">Tailwind</span><span class="tg">Google Ads</span></div></div></div>
+            <div class="pc bg-white rounded-2xl overflow-hidden cd border border-neutral-100"><div class="relative h-52 overflow-hidden"><img src="https://picsum.photos/seed/wordpress-site-bilal/600/400.jpg" alt="Blog" class="pi w-full h-full object-cover"><div class="po absolute inset-0 bg-black/70 flex items-end p-5 opacity-0"><a href="#" class="bs px-5 py-2 rounded-full text-xs font-bold"><span>Live Demo</span></a></div></div><div class="p-6"><h3 class="text-base font-bold mb-2">WordPress Blog & SEO</h3><p class="text-sm text-neutral-400 mb-4 leading-relaxed">Custom blog with 300% organic traffic growth in 6 months.</p><div class="flex flex-wrap gap-2"><span class="tg">WordPress</span><span class="tg">SEO</span><span class="tg">Analytics</span></div></div></div>
+            <div class="pc bg-white rounded-2xl overflow-hidden cd border border-neutral-100"><div class="relative h-52 overflow-hidden"><img src="https://picsum.photos/seed/real-estate-bilal/600/400.jpg" alt="Real Estate" class="pi w-full h-full object-cover"><div class="po absolute inset-0 bg-black/70 flex items-end p-5 opacity-0"><a href="#" class="bs px-5 py-2 rounded-full text-xs font-bold"><span>Live Demo</span></a></div></div><div class="p-6"><h3 class="text-base font-bold mb-2">Real Estate Platform</h3><p class="text-sm text-neutral-400 mb-4 leading-relaxed">Property listings with search, maps, and lead generation forms.</p><div class="flex flex-wrap gap-2"><span class="tg">React</span><span class="tg">Bootstrap</span><span class="tg">Meta Ads</span></div></div></div>
+            <div class="pc bg-white rounded-2xl overflow-hidden cd border border-neutral-100"><div class="relative h-52 overflow-hidden"><img src="https://picsum.photos/seed/ad-campaign-bilal/600/400.jpg" alt="Dashboard" class="pi w-full h-full object-cover"><div class="po absolute inset-0 bg-black/70 flex items-end p-5 opacity-0"><a href="#" class="bs px-5 py-2 rounded-full text-xs font-bold"><span>Live Demo</span></a></div></div><div class="p-6"><h3 class="text-base font-bold mb-2">Ad Campaign Dashboard</h3><p class="text-sm text-neutral-400 mb-4 leading-relaxed">Real-time analytics for Google & Meta Ads performance tracking.</p><div class="flex flex-wrap gap-2"><span class="tg">JavaScript</span><span class="tg">Google Ads</span><span class="tg">API</span></div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="relative py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 rv">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neutral-200 bg-neutral-50 text-xs font-semibold text-neutral-600 mb-6"><i data-lucide="award" class="w-3 h-3"></i> My Journey</div>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight mb-4">Work <span class="gt">Experience</span></h2>
+            <p class="text-neutral-400 font-light max-w-xl mx-auto">My professional journey across development, SEO, and advertising.</p>
+        </div>
+        <div class="max-w-3xl mx-auto relative">
+            <div class="tll"></div>
+            <div class="relative pl-14 pb-12 rv"><div class="tld"></div><div class="bg-white rounded-2xl p-6 cd border border-neutral-200"><div class="flex flex-wrap items-center gap-3 mb-3"><span class="px-3 py-1 rounded-full text-[10px] font-bold bg-black text-white">2023 — Present</span><span class="px-3 py-1 rounded-full text-[10px] font-semibold border border-neutral-200 text-neutral-500">Current</span></div><h3 class="text-lg font-bold mb-1">Freelance Web Developer & Digital Marketer</h3><p class="text-sm text-neutral-400 mb-3">Self-Employed</p><p class="text-sm text-neutral-500 leading-relaxed">Building custom websites, running SEO campaigns, and managing Google & Meta Ads for clients across multiple industries. Delivered 50+ projects with a 100% client satisfaction rate.</p></div></div>
+            <div class="relative pl-14 pb-12 rv"><div class="tld"></div><div class="bg-white rounded-2xl p-6 cd border border-neutral-200"><div class="flex flex-wrap items-center gap-3 mb-3"><span class="px-3 py-1 rounded-full text-[10px] font-bold bg-neutral-800 text-white">2022 — 2023</span></div><h3 class="text-lg font-bold mb-1">SEO Specialist & Google Ads Expert</h3><p class="text-sm text-neutral-400 mb-3">Digital Agency</p><p class="text-sm text-neutral-500 leading-relaxed">Managed SEO for 15+ client websites, achieving first-page rankings. Ran Google Ads with $100K+ combined spend, consistently delivering 5x+ ROAS.</p></div></div>
+            <div class="relative pl-14 pb-12 rv"><div class="tld"></div><div class="bg-white rounded-2xl p-6 cd border border-neutral-200"><div class="flex flex-wrap items-center gap-3 mb-3"><span class="px-3 py-1 rounded-full text-[10px] font-bold bg-neutral-600 text-white">2021 — 2022</span></div><h3 class="text-lg font-bold mb-1">Junior Web Developer</h3><p class="text-sm text-neutral-400 mb-3">Tech Startup</p><p class="text-sm text-neutral-500 leading-relaxed">Developed responsive websites using HTML, CSS, JavaScript, and WordPress. Collaborated with the design team on pixel-perfect UI components.</p></div></div>
+            <div class="relative pl-14 rv"><div class="tld"></div><div class="bg-white rounded-2xl p-6 cd border border-neutral-200"><div class="flex flex-wrap items-center gap-3 mb-3"><span class="px-3 py-1 rounded-full text-[10px] font-bold bg-neutral-400 text-white">2021</span></div><h3 class="text-lg font-bold mb-1">Meta Ads Specialist (Freelance)</h3><p class="text-sm text-neutral-400 mb-3">Independent</p><p class="text-sm text-neutral-500 leading-relaxed">Managed Facebook and Instagram ad campaigns for small businesses. Built and optimized ad funnels, audiences, and creative strategies for consistent lead generation.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="relative py-24 md:py-32 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 rv">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neutral-200 bg-white text-xs font-semibold text-neutral-600 mb-6"><i data-lucide="message-circle" class="w-3 h-3"></i> Client Feedback</div>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight mb-4">What Clients <span class="gt">Say</span></h2>
+            <p class="text-neutral-400 font-light max-w-xl mx-auto">Real reviews from real clients who trust my work.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sg">
+            <div class="bg-white rounded-2xl p-7 cd relative border border-neutral-100"><div class="absolute top-6 right-6 text-neutral-100"><i data-lucide="quote" class="w-8 h-8"></i></div><div class="flex gap-0.5 mb-4"><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i></div><p class="text-sm text-neutral-500 leading-relaxed mb-6">"Bilal built an amazing website for our business. The SEO work brought us to the first page of Google within 3 months. Highly recommended!"</p><div class="flex items-center gap-3"><div class="av">A</div><div><div class="text-sm font-bold">Ahmed Khan</div><div class="text-xs text-neutral-400">CEO, TechVision</div></div></div></div>
+            <div class="bg-white rounded-2xl p-7 cd relative border border-neutral-100"><div class="absolute top-6 right-6 text-neutral-100"><i data-lucide="quote" class="w-8 h-8"></i></div><div class="flex gap-0.5 mb-4"><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i></div><p class="text-sm text-neutral-500 leading-relaxed mb-6">"Our Google Ads were managed brilliantly. We saw a 6x return on ad spend, and he optimized everything perfectly. Outstanding results!"</p><div class="flex items-center gap-3"><div class="av">S</div><div><div class="text-sm font-bold">Sarah Bilal</div><div class="text-xs text-neutral-400">Founder, StyleHub</div></div></div></div>
+            <div class="bg-white rounded-2xl p-7 cd relative border border-neutral-100"><div class="absolute top-6 right-6 text-neutral-100"><i data-lucide="quote" class="w-8 h-8"></i></div><div class="flex gap-0.5 mb-4"><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i></div><p class="text-sm text-neutral-500 leading-relaxed mb-6">"Bilal's Meta Ads strategy generated 500+ leads for our real estate agency in just one month. His understanding of audience targeting is exceptional."</p><div class="flex items-center gap-3"><div class="av">R</div><div><div class="text-sm font-bold">Raza Ali</div><div class="text-xs text-neutral-400">Director, PropElite</div></div></div></div>
+            <div class="bg-white rounded-2xl p-7 cd relative border border-neutral-100"><div class="absolute top-6 right-6 text-neutral-100"><i data-lucide="quote" class="w-8 h-8"></i></div><div class="flex gap-0.5 mb-4"><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i></div><p class="text-sm text-neutral-500 leading-relaxed mb-6">"The landing page Bilal created for our SaaS product increased our conversion rate by 45%. He truly understands both design and marketing."</p><div class="flex items-center gap-3"><div class="av">M</div><div><div class="text-sm font-bold">Maria Chen</div><div class="text-xs text-neutral-400">CMO, CloudSync</div></div></div></div>
+            <div class="bg-white rounded-2xl p-7 cd relative border border-neutral-100"><div class="absolute top-6 right-6 text-neutral-100"><i data-lucide="quote" class="w-8 h-8"></i></div><div class="flex gap-0.5 mb-4"><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i></div><p class="text-sm text-neutral-500 leading-relaxed mb-6">"We hired Bilal for WordPress development and SEO. Our organic traffic grew 300% in 6 months. He's incredibly skilled and professional."</p><div class="flex items-center gap-3"><div class="av">J</div><div><div class="text-sm font-bold">James Parker</div><div class="text-xs text-neutral-400">Owner, FitLife Blog</div></div></div></div>
+            <div class="bg-white rounded-2xl p-7 cd relative border border-neutral-100"><div class="absolute top-6 right-6 text-neutral-100"><i data-lucide="quote" class="w-8 h-8"></i></div><div class="flex gap-0.5 mb-4"><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i><i data-lucide="star" class="w-4 h-4 fill-black text-black"></i></div><p class="text-sm text-neutral-500 leading-relaxed mb-6">"Bilal is a rare talent — he can build the website, optimize it for SEO, and run the ads to bring traffic. A complete digital solution in one person!"</p><div class="flex items-center gap-3"><div class="av">N</div><div><div class="text-sm font-bold">Nadia Hussain</div><div class="text-xs text-neutral-400">CEO, GlowUp Beauty</div></div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="relative py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 rv">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neutral-200 bg-neutral-50 text-xs font-semibold text-neutral-600 mb-6"><i data-lucide="send" class="w-3 h-3"></i> Get In Touch</div>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight mb-4">Let's Work <span class="gt">Together</span></h2>
+            <p class="text-neutral-400 font-light max-w-xl mx-auto">Have a project in mind? Let's discuss how I can help your business grow.</p>
+        </div>
+        <div class="grid lg:grid-cols-5 gap-12">
+            <div class="lg:col-span-2 space-y-5 rl">
+                <a href="mailto:hafizbilal7099@gmail.com" class="bg-white rounded-2xl p-6 flex items-center gap-4 cd border border-neutral-200 block"><div class="ib w-14 h-14 rounded-xl bg-neutral-100 flex items-center justify-center flex-shrink-0"><i data-lucide="mail" class="w-6 h-6 text-black"></i></div><div><div class="text-xs text-neutral-400 mb-1">Email</div><div class="text-sm font-semibold text-black">hafizbilal7099.com</div></div></a>
+                <a href="https://wa.me/923244876625" target="_blank" class="bg-white rounded-2xl p-6 flex items-center gap-4 cd border border-neutral-200 block"><div class="ib w-14 h-14 rounded-xl bg-neutral-100 flex items-center justify-center flex-shrink-0"><i data-lucide="message-circle" class="w-6 h-6 text-black"></i></div><div><div class="text-xs text-neutral-400 mb-1">WhatsApp</div><div class="text-sm font-semibold text-black">+92 3244876625</div></div></a>
+                <a href="https://linkedin.com/in/bilal" target="_blank" class="bg-white rounded-2xl p-6 flex items-center gap-4 cd border border-neutral-200 block"><div class="ib w-14 h-14 rounded-xl bg-neutral-100 flex items-center justify-center flex-shrink-0"><i data-lucide="linkedin" class="w-6 h-6 text-black"></i></div><div><div class="text-xs text-neutral-400 mb-1">LinkedIn</div><div class="text-sm font-semibold text-black">linkedin.com/in/bilal</div></div></a>
+                <a href="https://github.com/bilal" target="_blank" class="bg-white rounded-2xl p-6 flex items-center gap-4 cd border border-neutral-200 block"><div class="ib w-14 h-14 rounded-xl bg-neutral-100 flex items-center justify-center flex-shrink-0"><i data-lucide="github" class="w-6 h-6 text-black"></i></div><div><div class="text-xs text-neutral-400 mb-1">GitHub</div><div class="text-sm font-semibold text-black">github.com/bilal</div></div></a>
+            </div>
+            <div class="lg:col-span-3 rr">
+                <form id="contactForm" class="bg-white rounded-2xl p-8 space-y-5 border border-neutral-200">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div><label class="text-xs font-medium text-neutral-500 mb-2 block">Full Name</label><input type="text" id="name" placeholder="John Doe" required class="w-full px-4 py-3 rounded-xl bg-neutral-50 border border-neutral-200 text-sm text-black placeholder-neutral-300 transition-all duration-300"></div>
+                        <div><label class="text-xs font-medium text-neutral-500 mb-2 block">Email Address</label><input type="email" id="email" placeholder="john@example.com" required class="w-full px-4 py-3 rounded-xl bg-neutral-50 border border-neutral-200 text-sm text-black placeholder-neutral-300 transition-all duration-300"></div>
+                    </div>
+                    <div><label class="text-xs font-medium text-neutral-500 mb-2 block">Subject</label><input type="text" id="subject" placeholder="Project Discussion" required class="w-full px-4 py-3 rounded-xl bg-neutral-50 border border-neutral-200 text-sm text-black placeholder-neutral-300 transition-all duration-300"></div>
+                    <div><label class="text-xs font-medium text-neutral-500 mb-2 block">Message</label><textarea id="message" rows="5" placeholder="Tell me about your project..." required class="w-full px-4 py-3 rounded-xl bg-neutral-50 border border-neutral-200 text-sm text-black placeholder-neutral-300 transition-all duration-300 resize-none"></textarea></div>
+                    <button type="submit" class="bs w-full py-3.5 rounded-xl text-sm font-bold tracking-wide"><span class="flex items-center justify-center gap-2"><i data-lucide="send" class="w-4 h-4"></i> Send Message</span></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative border-t border-neutral-100 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+            <a href="#hero" class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-black flex items-center justify-center font-bold text-xs text-white">B</div><span class="text-base font-bold">Bilal<span class="text-neutral-300">.</span></span></a>
+            <div class="flex items-center gap-3">
+                <a href="https://linkedin.com/in/bilal" target="_blank" class="w-10 h-10 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-black hover:border-black transition-all duration-300 hover:scale-110"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                <a href="https://github.com/bilal" target="_blank" class="w-10 h-10 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-black hover:border-black transition-all duration-300 hover:scale-110"><i data-lucide="github" class="w-4 h-4"></i></a>
+                <a href="https://wa.me/923001234567" target="_blank" class="w-10 h-10 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-black hover:border-black transition-all duration-300 hover:scale-110"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+                <a href="mailto:bilal@example.com" class="w-10 h-10 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-black hover:border-black transition-all duration-300 hover:scale-110"><i data-lucide="mail" class="w-4 h-4"></i></a>
+            </div>
+            <p class="text-xs text-neutral-400">© 2026 Bilal. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast" class="tst bg-white rounded-xl px-6 py-4 flex items-center gap-3 shadow-2xl shadow-black/10 border border-neutral-200">
+    <div class="w-8 h-8 rounded-full bg-black flex items-center justify-center flex-shrink-0"><i data-lucide="check" class="w-4 h-4 text-white"></i></div>
+    <div><div class="text-sm font-bold">Message Sent!</div><div class="text-xs text-neutral-400">I'll get back to you soon.</div></div>
+</div>
+
+<!-- BACK TO TOP -->
+<button id="btt" class="fixed bottom-6 right-6 w-12 h-12 rounded-xl bg-black text-white flex items-center justify-center z-40 opacity-0 pointer-events-none transition-all duration-300 hover:scale-110 hover:shadow-xl hover:shadow-black/20"><i data-lucide="arrow-up" class="w-5 h-5"></i></button>
+
+<script>
+lucide.createIcons();
+
+// Particles
+const c=document.getElementById('ptc'),x=c.getContext('2d');let pts=[];
+function rc(){c.width=c.parentElement.offsetWidth;c.height=c.parentElement.offsetHeight}
+rc();window.addEventListener('resize',rc);
+class P{constructor(){this.rs()}rs(){this.x=Math.random()*c.width;this.y=Math.random()*c.height;this.s=Math.random()*1.5+.5;this.sx=(Math.random()-.5)*.3;this.sy=(Math.random()-.5)*.3;this.o=Math.random()*.12+.02}u(){this.x+=this.sx;this.y+=this.sy;if(this.x<0||this.x>c.width||this.y<0||this.y>c.height)this.rs()}d(){x.beginPath();x.arc(this.x,this.y,this.s,0,Math.PI*2);x.fillStyle=`rgba(0,0,0,${this.o})`;x.fill()}}
+for(let i=0;i<45;i++)pts.push(new P);
+function ap(){x.clearRect(0,0,c.width,c.height);pts.forEach(p=>{p.u();p.d()});for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<120){x.beginPath();x.moveTo(pts[i].x,pts[i].y);x.lineTo(pts[j].x,pts[j].y);x.strokeStyle=`rgba(0,0,0,${.03*(1-d/120)})`;x.lineWidth=.5;x.stroke()}}requestAnimationFrame(ap)}
+ap();
+
+// Navbar
+const nb=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{nb.classList.toggle('glass-strong',window.scrollY>50)});
+
+// Mobile
+const mm=document.getElementById('mobileMenu');
+document.getElementById('menuBtn').addEventListener('click',()=>mm.classList.add('open'));
+document.getElementById('closeMenu').addEventListener('click',()=>mm.classList.remove('open'));
+document.querySelectorAll('.ml').forEach(l=>l.addEventListener('click',()=>mm.classList.remove('open')));
+
+// Reveal
+const rvs=document.querySelectorAll('.rv,.rl,.rr,.sg');
+function cr(){const h=window.innerHeight;rvs.forEach(e=>{if(e.getBoundingClientRect().top<h-80)e.classList.add('on')})}
+window.addEventListener('scroll',cr);window.addEventListener('load',cr);
+
+// Skills
+const sfs=document.querySelectorAll('.sf');
+function cs(){sfs.forEach(b=>{if(b.getBoundingClientRect().top<window.innerHeight-50)b.classList.add('on')})}
+window.addEventListener('scroll',cs);window.addEventListener('load',cs);
+
+// Active nav
+const secs=document.querySelectorAll('section[id]'),nls=document.querySelectorAll('.nl');
+window.addEventListener('scroll',()=>{let cur='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-100)cur=s.id});nls.forEach(l=>{l.classList.remove('act','text-black');l.classList.add('text-neutral-400');if(l.getAttribute('href')==='#'+cur){l.classList.add('act','text-black');l.classList.remove('text-neutral-400')}})});
+
+// Counters
+const cvs=document.querySelectorAll('.cv');let ca=false;
+function ac(){if(ca)return;const h=document.getElementById('hero').getBoundingClientRect().top;if(h<window.innerHeight&&h>-window.innerHeight){ca=true;cvs.forEach(c=>{const t=+c.dataset.target,s=t/125;let n=0;const i=setInterval(()=>{n+=s;if(n>=t){n=t;clearInterval(i)}c.textContent=Math.floor(n)+'+'},16)})}}
+window.addEventListener('scroll',ac);window.addEventListener('load',ac);
+
+// Form
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('name').value.trim(),em=document.getElementById('email').value.trim(),s=document.getElementById('subject').value.trim(),m=document.getElementById('message').value.trim();if(!n||!em||!s||!m)return;const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4000);e.target.reset()});
+
+// Back to top
+const bt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{bt.style.opacity=window.scrollY>500?'1':'0';bt.style.pointerEvents=window.scrollY>500?'auto':'none'});
+bt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+setTimeout(()=>lucide.createIcons(),100);
+</script>
+</body>
+</html>
